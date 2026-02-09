@@ -84,7 +84,7 @@ namespace Home_API.Data.Repo
                 device.SerialNumber = queryData.NewSerial;
 
             var entry = _context.Entry(device);
-            if (entry.State == EntityState.Detached);
+            if (entry.State == EntityState.Detached)
             
             // Сохраняем изменения в базе 
             await _context.SaveChangesAsync();

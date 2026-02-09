@@ -28,13 +28,21 @@ namespace Home_API.Data.Repo
 
         public async Task<Room> GetRoomByName(string name)
         {
-            try
-            {
-                return await _context.Rooms.Where(r => r.Name == name).FirstOrDefaultAsync();
-            }
-            catch {
-                return null;
-            }
+            return await _context.Rooms.Where(r => r.Name == name).FirstOrDefaultAsync();
+        }
+
+        public async Task<Room> GetRoomById(Guid id)
+        {
+            return await _context.Rooms.Where(r => r.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task Update(Room room)
+        {
+            var entry = _context.Entry(room);
+            if (entry.State == EntityState.Detached)
+                await _context.AddAsync(room);
+            
+            await _context.SaveChangesAsync();
         }
     }
 }
