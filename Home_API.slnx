@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Home_API.Contracts/Home_API.Contracts.csproj" />
+  <Project Path="Home_API.Data/Home_API.Data.csproj" />
+  <Project Path="Home_API/Home_API.csproj" />
+</Solution>
